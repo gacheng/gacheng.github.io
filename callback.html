@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Returning to TeslaMileage</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 3rem 1.5rem; text-align: center; }
+    a { display: inline-block; margin-top: 1rem; padding: 0.8rem 1.2rem; border-radius: 0.7rem; background: #111; color: #fff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1 id="heading">Returning to TeslaMileage…</h1>
+  <p id="message">If the app does not open automatically, tap the button.</p>
+  <a id="return-link" href="#">Open TeslaMileage</a>
+  <script>
+    // Tesla redirects here with ?code=...&state=...
+    // Forward those exact parameters to the iOS app's custom URL scheme.
+    // This page stores and sends nothing anywhere else.
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('code')) {
+      const target = 'teslamileage://auth' + window.location.search;
+      document.getElementById('return-link').href = target;
+      window.location.replace(target);
+    } else {
+      // Opened directly, without a Tesla authorization code: this proves
+      // the callback page is hosted and reachable.
+      document.getElementById('heading').textContent = 'TeslaMileage callback page is live';
+      document.getElementById('message').textContent =
+        'Hosting works. Now sign in from the TeslaMileage app.';
+      document.getElementById('return-link').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
